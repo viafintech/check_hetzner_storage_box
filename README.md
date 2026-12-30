@@ -1,34 +1,20 @@
 # check_hetzner_storage_box Icinga/Nagios check command
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Tests](https://github.com/viafintech/check_hetzner_storage_box/actions/workflows/tests.yml/badge.svg)](https://github.com/viafintech/check_hetzner_storage_box/actions/workflows/tests.yml)
 
 This check can be used with Icinga and Nagios and will check the free space of your Hetzner Storage Box and alerts you if it is below certain thresholds.
 
 ## Requirements
 
-`check_hetzner_storage_box` requires Python 2.7 or Python 3.x to run and has been successfully tested with Python 2.7/3.4 on Debian and Python 3.7 on macOS.
+`check_hetzner_storage_box` requires Python 3.10 or newer and is tested with Python 3.10 to 3.15.
 
 This check command depends on the following python modules:
  * requests
- * argparse
 
 **Installation on Debian / Ubuntu**
 ```
-# Python 2.x
-apt install python-requests
-
-# Python 3.x
 apt install python3-requests
-```
-
-**Installation on Redhat 6 / CentOS 6 (not tested!)**
-```
-yum install python-argparse python34-requests
-```
-
-**Installation on Redhat 7 / CentOS 7 (not tested!)**
-```
-yum install python-requests
 ```
 
 **Installation using the requirements file with pip**
@@ -77,6 +63,15 @@ The check also prints out performance data that can be used to generate some nic
 
 ```
 OK -  The ... |Usage=3882418.0MB;4718592.0;4980736.0;0;5242880.0
+```
+
+## Running the tests
+
+The tests need neither an API token nor network access.
+
+```
+pip install -r requirements.txt
+python -m unittest -v
 ```
 
 ## Contribution and License
