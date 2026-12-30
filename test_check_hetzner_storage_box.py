@@ -84,6 +84,13 @@ class UnknownTests(CheckTestCase):
     def test_connection_error(self):
         self.assert_unknown(requests.exceptions.ConnectionError('down'), 'API request failed')
 
+    def test_non_json_reply(self):
+        self.assert_unknown(make_response(b'<html>maintenance</html>'),
+                            'UNKNOWN - API returned an invalid response')
+
+    def test_non_object_json_reply(self):
+        self.assert_unknown(make_response([]), 'UNKNOWN - API returned an invalid response')
+
 
 class CommandLineTests(CheckTestCase):
     def run_main(self, *argv):

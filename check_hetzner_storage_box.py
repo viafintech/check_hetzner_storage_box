@@ -13,7 +13,7 @@ import requests
 __author__ = 'Martin Seener'
 __copyright__ = 'Copyright 2018-2025, viafintech GmbH'
 __license__ = 'MIT'
-__version__ = '2.0.0'
+__version__ = '2.0.1'
 __maintainer__ = 'Martin Seener'
 __email__ = 'martin.seener@viafintech.com'
 __status__ = 'Production'
@@ -31,7 +31,15 @@ def get_storage_box_info(storage_box_id, token):
         print('UNKNOWN - API request failed: {}'.format(e))
         sys.exit(3)
 
-    resp = r.json()
+    try:
+        resp = r.json()
+    except ValueError:
+        resp = None
+
+    if not isinstance(resp, dict):
+        print('UNKNOWN - API returned an invalid response.')
+        sys.exit(3)
+
     boxes = resp.get("storage_boxes", [])
     target_box = next((b for b in boxes if str(b.get("id")) == str(storage_box_id)), None)
 
