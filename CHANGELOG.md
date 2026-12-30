@@ -2,7 +2,7 @@
 All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](http://semver.org/).
 
-## [2.0.1] - 2026-12-30
+## [2.0.4] - 2026-12-30
 - return UNKNOWN instead of WARNING if the API sends an invalid response
 - add unit tests and run them with GitHub Actions (#3)
 - document Python 3.10 as the minimum version

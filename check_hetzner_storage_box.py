@@ -13,7 +13,7 @@ import requests
 __author__ = 'Martin Seener'
 __copyright__ = 'Copyright 2018-2025, viafintech GmbH'
 __license__ = 'MIT'
-__version__ = '2.0.1'
+__version__ = '2.0.4'
 __maintainer__ = 'Martin Seener'
 __email__ = 'martin.seener@viafintech.com'
 __status__ = 'Production'
