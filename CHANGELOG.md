@@ -2,6 +2,12 @@
 All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](http://semver.org/).
 
+## [2.0.5] - 2026-12-30
+- count snapshots as used space because they use up the quota; reported usage rises for boxes with snapshots
+- request the Storage Box directly by its ID, so boxes beyond the first 25 are found
+- return UNKNOWN instead of OK or WARNING if usage or quota data is missing
+- add a 10 second timeout to the API request
+
 ## [2.0.4] - 2026-12-30
 - return UNKNOWN instead of WARNING if the API sends an invalid response
 - add unit tests and run them with GitHub Actions (#3)

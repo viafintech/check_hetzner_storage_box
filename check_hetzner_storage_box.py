@@ -13,7 +13,7 @@ import requests
 __author__ = 'Martin Seener'
 __copyright__ = 'Copyright 2018-2025, viafintech GmbH'
 __license__ = 'MIT'
-__version__ = '2.0.4'
+__version__ = '2.0.5'
 __maintainer__ = 'Martin Seener'
 __email__ = 'martin.seener@viafintech.com'
 __status__ = 'Production'
@@ -24,48 +24,31 @@ def get_storage_box_info(storage_box_id, token):
         'Accept': 'application/json'
     }
 
+    if not str(storage_box_id).isdecimal():
+        print('UNKNOWN - Storage Box ID must be numeric.')
+        sys.exit(3)
+
+    url = 'https://api.hetzner.com/v1/storage_boxes/{}'.format(storage_box_id)
+
     try:
-        r = requests.get('https://api.hetzner.com/v1/storage_boxes', headers=headers)
+        r = requests.get(url, headers=headers, timeout=10)
+        if r.status_code == 404:
+            print('UNKNOWN - Storage Box #{} not found via API.'.format(storage_box_id))
+            sys.exit(3)
         r.raise_for_status()
     except requests.exceptions.RequestException as e:
         print('UNKNOWN - API request failed: {}'.format(e))
         sys.exit(3)
 
     try:
-        resp = r.json()
-    except ValueError:
-        resp = None
-
-    if not isinstance(resp, dict):
+        box = r.json()['storage_box']
+        name = box.get('name', 'unknown')
+        quota = float(box['storage_box_type']['size']) / (1024 * 1024)
+        # total usage: snapshots use up the quota as well
+        usage = float(box['stats']['size']) / (1024 * 1024)
+    except (AttributeError, KeyError, TypeError, ValueError):
         print('UNKNOWN - API returned an invalid response.')
         sys.exit(3)
-
-    boxes = resp.get("storage_boxes", [])
-    target_box = next((b for b in boxes if str(b.get("id")) == str(storage_box_id)), None)
-
-    if not target_box:
-        print('UNKNOWN - Storage Box #{} not found via API.'.format(storage_box_id))
-        sys.exit(3)
-
-    name = target_box.get("name", "unknown")
-
-    # max quota from storage_box_type
-    box_type = target_box.get("storage_box_type", {})
-    max_size_bytes = box_type.get("size")
-
-    # used size from stats (size_data)
-    stats = target_box.get("stats", {})
-    used_bytes = stats.get("size_data", stats.get("used", None))
-
-    try:
-        quota = float(max_size_bytes) / (1024 * 1024)
-    except (TypeError, ValueError):
-        quota = 0.0
-
-    try:
-        usage = float(used_bytes) / (1024 * 1024) if used_bytes is not None else 0.0
-    except (TypeError, ValueError):
-        usage = 0.0
 
     if quota <= 0:
         print('UNKNOWN - Storage Box max quota invalid or zero.')

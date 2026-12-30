@@ -3,7 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Tests](https://github.com/viafintech/check_hetzner_storage_box/actions/workflows/tests.yml/badge.svg)](https://github.com/viafintech/check_hetzner_storage_box/actions/workflows/tests.yml)
 
-This check can be used with Icinga and Nagios and will check the free space of your Hetzner Storage Box and alerts you if it is below certain thresholds.
+This check can be used with Icinga and Nagios and will check the free space of your Hetzner Storage Box and alerts you if it is below certain thresholds. Snapshots count as used space because they take up the capacity of your Storage Box.
 
 ## Requirements
 
